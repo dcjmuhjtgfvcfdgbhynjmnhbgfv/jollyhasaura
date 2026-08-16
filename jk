@@ -14,11 +14,11 @@ screenGui.Parent = playerGui
 local button = Instance.new("TextButton")
 button.Size = UDim2.new(0, 180, 0, 50)
 button.Position = UDim2.new(0.02, 0, 0.2, 0)
-button.BackgroundColor3 = Color3.fromRGB(40, 160, 60)
+button.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
 button.TextColor3 = Color3.fromRGB(255, 255, 255)
 button.Font = Enum.Font.SourceSansBold
 button.TextSize = 18
-button.Text = "3D Rendering: ON"
+button.Text = "3D Rendering: OFF"
 button.Parent = screenGui
 
 -- UI Corner styling
@@ -26,7 +26,9 @@ local uiCorner = Instance.new("UICorner")
 uiCorner.CornerRadius = UDim.new(0, 8)
 uiCorner.Parent = button
 
-local renderingEnabled = true
+-- Start with 3D rendering disabled immediately
+local renderingEnabled = false
+RunService:Set3dRenderingEnabled(false)
 
 -- Toggle function
 button.MouseButton1Click:Connect(function()
